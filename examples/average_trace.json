@@ -1,0 +1,94 @@
+{
+  "question": "average of 10, 20, 30, 40, 50",
+  "task": {
+    "operation": "average",
+    "values": [
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0
+    ]
+  },
+  "status": "solved",
+  "planner": "offline",
+  "history": [
+    {
+      "event": "action",
+      "step": 1,
+      "tool": "sum_values",
+      "args": {
+        "values": [
+          10.0,
+          20.0,
+          30.0,
+          40.0,
+          50.0
+        ]
+      },
+      "purpose": "Calculate the sum and count."
+    },
+    {
+      "event": "observation",
+      "step": 1,
+      "tool": "sum_values",
+      "result": {
+        "value": 150.0,
+        "count": 5
+      }
+    },
+    {
+      "event": "action",
+      "step": 2,
+      "tool": "divide",
+      "args": {
+        "a": 150.0,
+        "b": 5
+      },
+      "purpose": "Divide the total by the count."
+    },
+    {
+      "event": "observation",
+      "step": 2,
+      "tool": "divide",
+      "result": {
+        "value": 30.0
+      }
+    },
+    {
+      "event": "action",
+      "step": 3,
+      "tool": "verify_result",
+      "args": {},
+      "purpose": "Check the calculated average."
+    },
+    {
+      "event": "observation",
+      "step": 3,
+      "tool": "verify_result",
+      "result": {
+        "verified": true,
+        "value": 30.0,
+        "unit": null,
+        "check": "Reference arithmetic",
+        "reference_value": 30.0
+      }
+    },
+    {
+      "event": "action",
+      "step": 4,
+      "tool": "finish",
+      "args": {},
+      "purpose": "Return the verified answer."
+    },
+    {
+      "event": "final",
+      "step": 4,
+      "verified": true,
+      "value": 30.0,
+      "unit": null,
+      "check": "Reference arithmetic",
+      "reference_value": 30.0
+    }
+  ]
+}

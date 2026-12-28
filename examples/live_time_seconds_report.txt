@@ -1,0 +1,107 @@
+============================================================================
+PROJECT 2 | CUSTOM ReAct & REFLECTION ENGINE
+Self-Correcting Calculator, Unit Conversion and Clock Agent
+============================================================================
+  Question          : convert current time in Asia/Karachi to seconds
+  Planner           : Rule-based offline (not an LLM)
+  Maximum steps     : 12
+  Local HTTP API    : http://127.0.0.1:36797
+
+Plan -> Action -> Observation -> Reflection (if error) -> Repeat
+
+----------------------------------------------------------------------------
+ STEP 01 / 12
+----------------------------------------------------------------------------
+  PLAN              : Retrieve the real current clock through HTTP.
+  ACTION / TOOL     : get_current_time
+  Arguments         : timezone=Asia/Karachi
+  OBSERVATION       : SUCCESS
+  Timezone          : Asia/Karachi
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Clock hour        : 21
+  Clock minute      : 16
+  Clock second      : 31
+  Time source       : Live system clock (local HTTP API)
+  HTTP status       : 200
+  HTTP request      : POST /current-time
+
+----------------------------------------------------------------------------
+ STEP 02 / 12
+----------------------------------------------------------------------------
+  PLAN              : Convert captured hours into seconds.
+  ACTION / TOOL     : multiply
+  Arguments         : a=21, b=3600
+  OBSERVATION       : SUCCESS
+  Calculated value  : 75600
+
+----------------------------------------------------------------------------
+ STEP 03 / 12
+----------------------------------------------------------------------------
+  PLAN              : Convert captured minutes into seconds.
+  ACTION / TOOL     : multiply
+  Arguments         : a=16, b=60
+  OBSERVATION       : SUCCESS
+  Calculated value  : 960
+
+----------------------------------------------------------------------------
+ STEP 04 / 12
+----------------------------------------------------------------------------
+  PLAN              : Add hours, minutes, and seconds components.
+  ACTION / TOOL     : sum_values
+  Arguments         : values=[75600, 960, 31]
+  OBSERVATION       : SUCCESS
+  Calculated value  : 76591
+  Number count      : 3
+
+----------------------------------------------------------------------------
+ STEP 05 / 12
+----------------------------------------------------------------------------
+  PLAN              : Verify against the same captured clock, not a new time
+                      reading.
+  ACTION / TOOL     : verify_result
+  Arguments         : None
+  OBSERVATION       : SUCCESS
+  Verified          : YES
+  Calculated value  : 76591
+  Result unit       : second
+  Verification method: Calculate from the same clock snapshot
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Timezone          : Asia/Karachi
+  Reference result  : 76591
+  Result meaning    : Whole seconds since local midnight
+
+----------------------------------------------------------------------------
+ STEP 06 / 12
+----------------------------------------------------------------------------
+  PLAN              : Return the verified answer.
+  ACTION / TOOL     : finish
+  Arguments         : None
+  OBSERVATION       : Verified finish accepted
+
+============================================================================
+EXECUTION SUMMARY
+============================================================================
+  STEP  TOOL                         RESULT
+  ----------------------------------------------------------------
+  1     get_current_time             SUCCESS
+  2     multiply                     SUCCESS
+  3     multiply                     SUCCESS
+  4     sum_values                   SUCCESS
+  5     verify_result                SUCCESS
+  6     finish                       VERIFIED FINISH
+  Steps used        : 6 / 12
+  Errors detected   : 0
+  Reflections       : 0
+  Successful calls  : 5
+  Recovery          : Not needed
+  API factor request: Not required
+  Clock API request : SUCCESS
+  Verification      : PASSED
+============================================================================
+FINAL RESULT
+============================================================================
+  Answer            : 76591 seconds
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Meaning           : Whole seconds since local midnight
+  Status            : SOLVED AND VERIFIED
+============================================================================

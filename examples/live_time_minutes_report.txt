@@ -1,0 +1,122 @@
+============================================================================
+PROJECT 2 | CUSTOM ReAct & REFLECTION ENGINE
+Self-Correcting Calculator, Unit Conversion and Clock Agent
+============================================================================
+  Question          : convert current time in Pakistan to minutes
+  Planner           : Rule-based offline (not an LLM)
+  Maximum steps     : 12
+  Local HTTP API    : http://127.0.0.1:32851
+
+Plan -> Action -> Observation -> Reflection (if error) -> Repeat
+
+----------------------------------------------------------------------------
+ STEP 01 / 12
+----------------------------------------------------------------------------
+  PLAN              : Retrieve the real current clock through HTTP.
+  ACTION / TOOL     : get_current_time
+  Arguments         : timezone=Pakistan
+  OBSERVATION       : FAILED
+  ERROR CODE        : INVALID_TIMEZONE
+  Error details     : HTTP 400: API requires a canonical timezone; got
+                      'Pakistan'. Supported: Asia/Karachi, UTC.
+  REFLECTION        : HTTP 400: API requires a canonical timezone; got
+                      'Pakistan'. Supported: Asia/Karachi, UTC.
+  CORRECTION        : Call normalize_timezone, then retry the actual clock
+                      API.
+
+----------------------------------------------------------------------------
+ STEP 02 / 12
+----------------------------------------------------------------------------
+  PLAN              : Translate the location to the API timezone identifier.
+  ACTION / TOOL     : normalize_timezone
+  Arguments         : timezone=Pakistan
+  OBSERVATION       : SUCCESS
+  Timezone          : Asia/Karachi
+
+----------------------------------------------------------------------------
+ STEP 03 / 12
+----------------------------------------------------------------------------
+  PLAN              : Retrieve the real current clock through HTTP.
+  ACTION / TOOL     : get_current_time
+  Arguments         : timezone=Asia/Karachi
+  OBSERVATION       : SUCCESS
+  Timezone          : Asia/Karachi
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Clock hour        : 21
+  Clock minute      : 16
+  Clock second      : 31
+  Time source       : Live system clock (local HTTP API)
+  HTTP status       : 200
+  HTTP request      : POST /current-time
+
+----------------------------------------------------------------------------
+ STEP 04 / 12
+----------------------------------------------------------------------------
+  PLAN              : Convert the captured hours into minutes.
+  ACTION / TOOL     : multiply
+  Arguments         : a=21, b=60
+  OBSERVATION       : SUCCESS
+  Calculated value  : 1260
+
+----------------------------------------------------------------------------
+ STEP 05 / 12
+----------------------------------------------------------------------------
+  PLAN              : Add the captured minute component.
+  ACTION / TOOL     : add
+  Arguments         : a=1260, b=16
+  OBSERVATION       : SUCCESS
+  Calculated value  : 1276
+
+----------------------------------------------------------------------------
+ STEP 06 / 12
+----------------------------------------------------------------------------
+  PLAN              : Verify against the same captured clock, not a new time
+                      reading.
+  ACTION / TOOL     : verify_result
+  Arguments         : None
+  OBSERVATION       : SUCCESS
+  Verified          : YES
+  Calculated value  : 1276
+  Result unit       : minute
+  Verification method: Calculate from the same clock snapshot
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Timezone          : Asia/Karachi
+  Reference result  : 1276
+  Result meaning    : Whole minutes since local midnight
+
+----------------------------------------------------------------------------
+ STEP 07 / 12
+----------------------------------------------------------------------------
+  PLAN              : Return the verified answer.
+  ACTION / TOOL     : finish
+  Arguments         : None
+  OBSERVATION       : Verified finish accepted
+
+============================================================================
+EXECUTION SUMMARY
+============================================================================
+  STEP  TOOL                         RESULT
+  ----------------------------------------------------------------
+  1     get_current_time             ERROR + REFLECTION
+  2     normalize_timezone           SUCCESS
+  3     get_current_time             SUCCESS
+  4     multiply                     SUCCESS
+  5     add                          SUCCESS
+  6     verify_result                SUCCESS
+  7     finish                       VERIFIED FINISH
+  Steps used        : 7 / 12
+  Errors detected   : 1
+  Reflections       : 1
+  Successful calls  : 5
+  Recovery          : SUCCESS
+  API factor request: Not required
+  Clock API request : SUCCESS
+  Verification      : PASSED
+============================================================================
+FINAL RESULT
+============================================================================
+  Answer            : 1276 minutes
+  Captured timestamp: 2026-12-28T21:16:31+05:00
+  Meaning           : Whole minutes since local midnight
+  Status            : SOLVED AND VERIFIED
+============================================================================

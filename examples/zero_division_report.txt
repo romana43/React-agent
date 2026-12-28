@@ -1,0 +1,51 @@
+============================================================================
+PROJECT 2 | CUSTOM ReAct & REFLECTION ENGINE
+Self-Correcting Calculator and Unit Conversion Agent
+============================================================================
+  Question          : divide 10 by 0
+  Planner           : Rule-based offline (not an LLM)
+  Maximum steps     : 12
+  Local HTTP API    : http://127.0.0.1:35871/conversion-factor
+
+Plan -> Action -> Observation -> Reflection (if error) -> Repeat
+
+----------------------------------------------------------------------------
+ STEP 01 / 12
+----------------------------------------------------------------------------
+  PLAN              : Execute the requested arithmetic operation.
+  ACTION / TOOL     : divide
+  Arguments         : a=10, b=0
+  OBSERVATION       : FAILED
+  ERROR CODE        : DIVISION_BY_ZERO
+  Error details     : Division by zero is mathematically undefined.
+  REFLECTION        : Division by zero is mathematically undefined.
+  CORRECTION        : Stop safely; division by zero is undefined.
+
+----------------------------------------------------------------------------
+ STEP 02 / 12
+----------------------------------------------------------------------------
+  PLAN              : Explain why the original request cannot be completed.
+  ACTION / TOOL     : stop
+  Arguments         : None
+  STOPPED           : There is no valid result for division by zero.
+
+============================================================================
+EXECUTION SUMMARY
+============================================================================
+  STEP  TOOL                         RESULT
+  ----------------------------------------------------------------
+  1     divide                       ERROR + REFLECTION
+  2     stop                         SAFE STOP
+  Steps used        : 2 / 12
+  Errors detected   : 1
+  Reflections       : 1
+  Successful calls  : 0
+  Recovery          : SAFE STOP
+  API factor request: Not required
+  Verification      : Not confirmed
+============================================================================
+FINAL RESULT
+============================================================================
+  Status            : CANNOT SOLVE
+  Answer            : No verified numerical result.
+============================================================================

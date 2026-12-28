@@ -1,0 +1,44 @@
+test_average (test_agent.AgentTests.test_average) ... ok
+test_canonical_conversion_no_reflection (test_agent.AgentTests.test_canonical_conversion_no_reflection) ... ok
+test_division_by_zero (test_agent.AgentTests.test_division_by_zero) ... ok
+test_incompatible_units (test_agent.AgentTests.test_incompatible_units) ... ok
+test_no_premature_stop (test_agent.AgentTests.test_no_premature_stop) ... ok
+test_no_unverified_finish (test_agent.AgentTests.test_no_unverified_finish) ... ok
+test_real_dynamic_recovery (test_agent.AgentTests.test_real_dynamic_recovery) ... ok
+test_real_http_error (test_agent.AgentTests.test_real_http_error) ... ok
+test_real_http_success (test_agent.AgentTests.test_real_http_success) ... ok
+test_simple_add (test_agent.AgentTests.test_simple_add) ... ok
+test_step_limit (test_agent.AgentTests.test_step_limit) ... ok
+test_unknown_unit (test_agent.AgentTests.test_unknown_unit) ... ok
+test_actual_http_failure (test_clock.ClockTests.test_actual_http_failure) ... ok
+test_actual_timestamp_is_live (test_clock.ClockTests.test_actual_timestamp_is_live) ... ok
+test_minutes_with_recovery (test_clock.ClockTests.test_minutes_with_recovery) ... ok
+test_parser_long_question (test_clock.ClockTests.test_parser_long_question) ... ok
+test_seconds_no_reflection_needed (test_clock.ClockTests.test_seconds_no_reflection_needed) ... ok
+test_unsupported_timezone_safe_stop (test_clock.ClockTests.test_unsupported_timezone_safe_stop) ... ok
+test_utc (test_clock.ClockTests.test_utc) ... ok
+test_verify_needs_actual_clock (test_clock.ClockTests.test_verify_needs_actual_clock) ... ok
+test_action (test_groq.GroqProtocolTests.test_action) ... ok
+test_malformed_answer (test_groq.GroqProtocolTests.test_malformed_answer) ... ok
+test_rate_limit_redacts_response (test_groq.GroqProtocolTests.test_rate_limit_redacts_response) ... ok
+test_reflection (test_groq.GroqProtocolTests.test_reflection) ... ok
+test_action (test_ollama.ModelProtocolTests.test_action) ... ok
+test_reflection_contains_actual_error (test_ollama.ModelProtocolTests.test_reflection_contains_actual_error) ... ok
+test_add (test_tools.ToolTests.test_add) ... ok
+test_aliases (test_tools.ToolTests.test_aliases) ... ok
+test_divide (test_tools.ToolTests.test_divide) ... ok
+test_false_candidate (test_tools.ToolTests.test_false_candidate) ... ok
+test_invalid_question (test_tools.ToolTests.test_invalid_question) ... ok
+test_multiply (test_tools.ToolTests.test_multiply) ... ok
+test_parser (test_tools.ToolTests.test_parser) ... ok
+test_percentage (test_tools.ToolTests.test_percentage) ... ok
+test_reverse_check (test_tools.ToolTests.test_reverse_check) ... ok
+test_subtract (test_tools.ToolTests.test_subtract) ... ok
+test_sum (test_tools.ToolTests.test_sum) ... ok
+test_unknown_units (test_tools.ToolTests.test_unknown_units) ... ok
+test_zero_division (test_tools.ToolTests.test_zero_division) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.935s
+
+OK

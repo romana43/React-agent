@@ -1,0 +1,106 @@
+============================================================================
+PROJECT 2 | CUSTOM ReAct & REFLECTION ENGINE
+Self-Correcting Calculator and Unit Conversion Agent
+============================================================================
+  Question          : convert 2.5 hrs to min
+  Planner           : Rule-based offline (not an LLM)
+  Maximum steps     : 12
+  Local HTTP API    : http://127.0.0.1:44995/conversion-factor
+
+Plan -> Action -> Observation -> Reflection (if error) -> Repeat
+
+----------------------------------------------------------------------------
+ STEP 01 / 12
+----------------------------------------------------------------------------
+  PLAN              : Request the conversion factor from the actual HTTP
+                      API.
+  ACTION / TOOL     : get_conversion_factor
+  Arguments         : from_unit=hrs, to_unit=min
+  OBSERVATION       : FAILED
+  ERROR CODE        : UNKNOWN_UNIT
+  Error details     : HTTP 400: API requires canonical unit names; got 'hrs'
+                      and 'min'.
+  REFLECTION        : HTTP 400: API requires canonical unit names; got 'hrs'
+                      and 'min'.
+  CORRECTION        : Call normalize_units, then retry the conversion API
+                      with canonical names.
+
+----------------------------------------------------------------------------
+ STEP 02 / 12
+----------------------------------------------------------------------------
+  PLAN              : Translate aliases into API-supported names.
+  ACTION / TOOL     : normalize_units
+  Arguments         : from_unit=hrs, to_unit=min
+  OBSERVATION       : SUCCESS
+  Source unit       : hour
+  Target unit       : minute
+
+----------------------------------------------------------------------------
+ STEP 03 / 12
+----------------------------------------------------------------------------
+  PLAN              : Retry the API with corrected unit names.
+  ACTION / TOOL     : get_conversion_factor
+  Arguments         : from_unit=hour, to_unit=minute
+  OBSERVATION       : SUCCESS
+  Source unit       : hour
+  Target unit       : minute
+  Conversion factor : 60
+  HTTP status       : 200
+  HTTP request      : POST /conversion-factor
+
+----------------------------------------------------------------------------
+ STEP 04 / 12
+----------------------------------------------------------------------------
+  PLAN              : Multiply the input value by the API conversion factor.
+  ACTION / TOOL     : multiply
+  Arguments         : a=2.5, b=60
+  OBSERVATION       : SUCCESS
+  Calculated value  : 150
+
+----------------------------------------------------------------------------
+ STEP 05 / 12
+----------------------------------------------------------------------------
+  PLAN              : Check the computed conversion against the original
+                      question.
+  ACTION / TOOL     : verify_result
+  Arguments         : None
+  OBSERVATION       : SUCCESS
+  Verified          : YES
+  Calculated value  : 150
+  Result unit       : minute
+  Verification method: Reverse conversion
+  Reverse conversion: 2.5
+  Original value    : 2.5
+
+----------------------------------------------------------------------------
+ STEP 06 / 12
+----------------------------------------------------------------------------
+  PLAN              : Return the verified answer.
+  ACTION / TOOL     : finish
+  Arguments         : None
+  OBSERVATION       : Verified finish accepted
+
+============================================================================
+EXECUTION SUMMARY
+============================================================================
+  STEP  TOOL                         RESULT
+  ----------------------------------------------------------------
+  1     get_conversion_factor        ERROR + REFLECTION
+  2     normalize_units              SUCCESS
+  3     get_conversion_factor        SUCCESS
+  4     multiply                     SUCCESS
+  5     verify_result                SUCCESS
+  6     finish                       VERIFIED FINISH
+  Steps used        : 6 / 12
+  Errors detected   : 1
+  Reflections       : 1
+  Successful calls  : 4
+  Recovery          : SUCCESS
+  API factor request: SUCCESS
+  Verification      : PASSED
+============================================================================
+FINAL RESULT
+============================================================================
+  Answer            : 150 minutes
+  Status            : SOLVED AND VERIFIED
+============================================================================

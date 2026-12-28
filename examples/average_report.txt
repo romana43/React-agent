@@ -1,0 +1,73 @@
+============================================================================
+PROJECT 2 | CUSTOM ReAct & REFLECTION ENGINE
+Self-Correcting Calculator and Unit Conversion Agent
+============================================================================
+  Question          : average of 10, 20, 30, 40, 50
+  Planner           : Rule-based offline (not an LLM)
+  Maximum steps     : 12
+  Local HTTP API    : http://127.0.0.1:46335/conversion-factor
+
+Plan -> Action -> Observation -> Reflection (if error) -> Repeat
+
+----------------------------------------------------------------------------
+ STEP 01 / 12
+----------------------------------------------------------------------------
+  PLAN              : Calculate the sum and count.
+  ACTION / TOOL     : sum_values
+  Arguments         : values=[10, 20, 30, 40, 50]
+  OBSERVATION       : SUCCESS
+  Calculated value  : 150
+  Number count      : 5
+
+----------------------------------------------------------------------------
+ STEP 02 / 12
+----------------------------------------------------------------------------
+  PLAN              : Divide the total by the count.
+  ACTION / TOOL     : divide
+  Arguments         : a=150, b=5
+  OBSERVATION       : SUCCESS
+  Calculated value  : 30
+
+----------------------------------------------------------------------------
+ STEP 03 / 12
+----------------------------------------------------------------------------
+  PLAN              : Check the calculated average.
+  ACTION / TOOL     : verify_result
+  Arguments         : None
+  OBSERVATION       : SUCCESS
+  Verified          : YES
+  Calculated value  : 30
+  Result unit       : None
+  Verification method: Reference arithmetic
+  Reference result  : 30
+
+----------------------------------------------------------------------------
+ STEP 04 / 12
+----------------------------------------------------------------------------
+  PLAN              : Return the verified answer.
+  ACTION / TOOL     : finish
+  Arguments         : None
+  OBSERVATION       : Verified finish accepted
+
+============================================================================
+EXECUTION SUMMARY
+============================================================================
+  STEP  TOOL                         RESULT
+  ----------------------------------------------------------------
+  1     sum_values                   SUCCESS
+  2     divide                       SUCCESS
+  3     verify_result                SUCCESS
+  4     finish                       VERIFIED FINISH
+  Steps used        : 4 / 12
+  Errors detected   : 0
+  Reflections       : 0
+  Successful calls  : 3
+  Recovery          : Not needed
+  API factor request: Not required
+  Verification      : PASSED
+============================================================================
+FINAL RESULT
+============================================================================
+  Answer            : 30
+  Status            : SOLVED AND VERIFIED
+============================================================================
