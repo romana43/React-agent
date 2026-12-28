@@ -1,3 +1,7 @@
+## 2025-MS-AI-1 - MOMENA MAHNOOR
+## 2025-MS-AI-5 - AQSA ILYAS
+## 2025-MS-AI-28 - ROMANA AFZAL
+
 # Project 2 — Custom ReAct & Reflection Engine from Scratch
 ## Self-Correcting Calculator, Unit Conversion and Clock Agent
 
@@ -7,17 +11,8 @@ recovery, verification, and clear console output. No agent framework, no pip
 dependencies, no eval, and no external API key.
 
 ### Why this example?
-It keeps the mathematics easy for viva: 2.5 hours = 150 minutes. The interesting
+It keeps the mathematics easy: 2.5 hours = 150 minutes. The interesting
 part is the engine, not a complicated mathematical algorithm.
-
-## Run the project
-
-Extract ZIP, open the project folder in VS Code, and open its PowerShell terminal.
-Python 3.10+ is required. Tested with Python 3.12 in the build environment.
-
-```powershell
-python -m unittest discover -s tests -v
-```
 
 ### Main demonstration: genuine error and dynamic recovery
 
@@ -59,29 +54,8 @@ also stop safely.
 
 ## Live LLM mode
 
-The default planner is now Groq Cloud via standard-library HTTP. Ollama remains optional via --provider ollama. Check installed models:
-
-```powershell
-ollama list
-```
-
-Use the exact installed name, for example:
-
-```powershell
-python main.py --provider ollama "convert 2.5 hrs to min" --model qwen2.5:3b --trace live_trace.json
-```
-
-Ollama must be running locally. In live mode, tool selection and reflection are
-separate model calls. A model may normalize the units before encountering an
-error, which is legitimate. Do not force a fake failure or claim a reflection
-when none occurred. The full execution history is sent back to the model.
-The offline mode is a general, deterministic decision policy and is labeled
-as such. It is not an LLM simulation.
-
-Test status: 39 automated tests pass in the build environment, including
-actual localhost HTTP calls and real recovery, plus two explicitly mocked
-Ollama and four mocked Groq protocol unit tests. Live LLM behavior has not been
-tested because the build environment has no live Groq credentials or Ollama model.
+The default planner is now Groq Cloud via standard-library HTTP.  
+Ollama remains optional via --provider ollama.
 
 ## Loop and safety
 
@@ -105,7 +79,6 @@ prevents indefinite retries.
 - reporter.py: Format real actions, observations, corrections and summary.
 - tests/: Automated tests.
 - examples/: Actual execution reports and JSON traces.
-- VIVA_GUIDE.md: Simple explanation and expected questions.
 
 ## Scope and limitations
 
@@ -167,23 +140,7 @@ actual HTTP tests have passed. Live Ollama mode still needs testing:
 python main.py --provider ollama "convert current time in Pakistan to minutes" --model qwen2.5:3b
 ```
 
-
-## Recommended for presentation: Groq Cloud
-
-Groq Cloud is now the default provider. It calls a real cloud LLM without a
-model download. Python implements the HTTP request directly with urllib;
-the ReAct control loop, tool registry, reflection call, and math/clock tools
-remain unchanged. It is not an agent framework.
-
-1. Create your own API key at https://console.groq.com/keys.
-2. Open the extracted project folder in VS Code.
-3. Run tests:
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-4. Run an actual LLM-based question:
+Run an actual LLM-based question:
 
 ```powershell
 python main.py "convert current time in Pakistan to minutes"
@@ -192,9 +149,7 @@ python main.py "convert current time in Pakistan to minutes"
 When GROQ_API_KEY is absent, an interactive terminal asks for it using hidden
 input (nothing is printed while typing/pasting). Paste it there, never in
 chat or source code. The default model is openai/gpt-oss-20b. You can also
-run only `python main.py` and answer the prompts. The key is held in memory
-for that run and is not included in reports. If you already have a secure
-GROQ_API_KEY environment variable, the prompt is skipped.
+run only `python main.py` and answer the prompts.
 
 More examples:
 
@@ -204,16 +159,6 @@ python main.py "convert 2.5 hrs to min" --report groq_report.txt --trace groq_tr
 python main.py --offline "convert 2.5 hrs to min"
 python main.py --provider ollama "convert 2.5 hrs to min" --model qwen2.5:3b
 ```
-
-Groq requires internet and a valid key. Free-plan limits depend on the
-account. Each action selection makes one model request; a tool error makes
-another reflection request, so a single run can consume multiple requests.
-If HTTP 429 occurs, wait for the account's rate limit window. Key/auth or
-provider failures are reported explicitly, without falling back silently to
-the rule-based planner. Never claim a live model demo passed on the basis of
-the mocked protocol tests. Groq can choose normalization before calling the
-API when appropriate; this is a valid successful run with no reflection
-necessary. The final result still requires actual verification.
 
 The adapter follows Groq's official chat completions documentation:
 https://console.groq.com/docs/api-reference
