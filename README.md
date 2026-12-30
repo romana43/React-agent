@@ -1,8 +1,8 @@
 2025-MS-AI-1  -  MOMENA MAHNOOR  
-2025-MS-AI-5  -  AQSA ILYAS
+2025-MS-AI-5  -  AQSA ILYAS  
 2025-MS-AI-28 -  ROMANA AFZAL
 
-# Project 2 — Custom ReAct & Reflection Engine from Scratch
+# Project — Custom ReAct & Reflection Engine from Scratch
 ## Self-Correcting Calculator, Unit Conversion and Clock Agent
 
 A pure-Python learning project with simple mathematics, a custom bounded ReAct
